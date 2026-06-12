@@ -19,6 +19,7 @@
       --c5: #CCD0CF;
       --navy1: #141E30;
       --navy2: #35577D;
+      --ocher: #B8804A;
     }
 
     html { scroll-behavior: smooth; }
@@ -31,6 +32,17 @@
       font-size: 15px;
       line-height: 1.7;
       overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.015 0.008' numOctaves='4' seed='3'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 25 0 0 0 -17'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+      opacity: 0.05;
+      mix-blend-mode: overlay;
+      pointer-events: none;
+      z-index: 9999;
     }
 
     /* NAV */
@@ -52,6 +64,8 @@
       letter-spacing: 0.15em;
       color: var(--c5);
       text-decoration: none;
+      border-bottom: 1px solid var(--ocher);
+      padding-bottom: 3px;
     }
 
     .nav-links {
@@ -140,7 +154,7 @@
 
     .hero-title em {
       font-style: italic;
-      color: var(--c4);
+      color: var(--ocher);
     }
 
     .hero-sub {
@@ -171,12 +185,21 @@
       width: 1px;
       height: 60px;
       background: linear-gradient(to bottom, var(--c3), transparent);
-      animation: scrollPulse 2s ease-in-out infinite;
+      opacity: 0.4;
     }
 
-    @keyframes scrollPulse {
-      0%, 100% { opacity: 0.4; transform: scaleY(1); }
-      50% { opacity: 1; transform: scaleY(1.1); }
+    /* HORIZON LINES */
+    #hero::before, #about::before, #works::before, #contact::before {
+      content: '';
+      position: absolute;
+      top: 60%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100vw;
+      height: 1px;
+      background: var(--c2);
+      opacity: 0.2;
+      pointer-events: none;
     }
 
     /* ABOUT */
@@ -187,6 +210,7 @@
       gap: 80px;
       max-width: 1200px;
       margin: 0 auto;
+      position: relative;
     }
 
     .about-label {
@@ -246,6 +270,7 @@
     /* WORKS */
     #works {
       padding: 100px 60px 140px;
+      position: relative;
     }
 
     .section-header {
@@ -301,8 +326,7 @@
     .gallery-inner {
       position: absolute;
       inset: 0;
-      background: var(--c2);
-      transition: transform 0.6s ease;
+      background: var(--c1);
     }
 
     .gallery-item img {
@@ -312,39 +336,18 @@
       height: 100%;
       object-fit: cover;
       opacity: 0.85;
-      transition: opacity 0.4s, transform 0.6s ease;
+      transition: opacity 1.2s;
       display: block;
     }
 
-    /* Placeholder textures for items without images */
-    .gallery-item:nth-child(2) .gallery-inner {
-      background: linear-gradient(135deg, var(--c1) 0%, var(--c2) 100%);
-    }
-    .gallery-item:nth-child(3) .gallery-inner {
-      background: linear-gradient(200deg, var(--navy1) 0%, var(--c1) 100%);
-    }
-    .gallery-item:nth-child(4) .gallery-inner {
-      background: var(--c2);
-    }
-    .gallery-item:nth-child(5) .gallery-inner {
-      background: linear-gradient(160deg, var(--c1) 0%, var(--navy1) 100%);
-    }
-    .gallery-item:nth-child(6) .gallery-inner {
-      background: linear-gradient(45deg, var(--c2) 0%, var(--c1) 100%);
-    }
-    .gallery-item:nth-child(7) .gallery-inner {
-      background: linear-gradient(180deg, var(--navy1) 0%, var(--c1) 100%);
-    }
-
-    .gallery-item:hover img { opacity: 1; transform: scale(1.04); }
-    .gallery-item:hover .gallery-inner { transform: scale(1.04); }
+    .gallery-item:hover img { opacity: 1; }
 
     .gallery-overlay {
       position: absolute;
       inset: 0;
       background: linear-gradient(to top, rgba(6,20,27,0.85) 0%, transparent 50%);
       opacity: 0;
-      transition: opacity 0.4s;
+      transition: opacity 1.2s;
       z-index: 2;
       display: flex;
       flex-direction: column;
@@ -363,9 +366,9 @@
     }
 
     .gallery-meta {
-      font-size: 11px;
+      font-size: 10px;
       color: var(--c5);
-      letter-spacing: 0.15em;
+      letter-spacing: 0.25em;
       text-transform: uppercase;
       margin-top: 4px;
     }
@@ -391,6 +394,7 @@
       align-items: flex-end;
       max-width: 1200px;
       margin: 0 auto;
+      position: relative;
     }
 
     .contact-heading {
@@ -471,7 +475,7 @@
     .reveal {
       opacity: 0;
       transform: translateY(30px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
+      transition: opacity 1.4s ease, transform 1.4s ease;
     }
 
     .reveal.visible {
@@ -481,7 +485,6 @@
 
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1; transform: none; }
-      .scroll-line { animation: none; }
     }
 
     @media (max-width: 768px) {
@@ -832,7 +835,7 @@
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry, i) => {
         if (entry.isIntersecting) {
-          setTimeout(() => entry.target.classList.add('visible'), i * 60);
+          setTimeout(() => entry.target.classList.add('visible'), i * 150);
         }
       });
     }, { threshold: 0.1 });
