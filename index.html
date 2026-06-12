@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Büşra Omurca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --c0: #06141B;
+      --c1: #11212D;
+      --c2: #253745;
+      --c3: #4A5C6A;
+      --c4: #9BA8AB;
+      --c5: #CCD0CF;
+      --navy1: #141E30;
+      --navy2: #35577D;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--c0);
+      color: var(--c5);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 15px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 60px;
+      background: linear-gradient(to bottom, var(--c0) 60%, transparent);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      color: var(--c5);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--c4);
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--c5); }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 60px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 70% 40%, rgba(53,87,125,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse at 10% 80%, rgba(37,55,69,0.25) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    /* Layered texture lines */
+    .hero-lines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hero-lines::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 38%;
+      width: 1px;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, var(--c2) 30%, var(--c2) 70%, transparent);
+      opacity: 0.4;
+    }
+
+    .hero-lines::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 62%;
+      width: 1px;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, var(--c2) 20%, transparent 80%);
+      opacity: 0.2;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--navy2);
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(64px, 10vw, 130px);
+      font-weight: 300;
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      color: var(--c5);
+      position: relative;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--c4);
+    }
+
+    .hero-sub {
+      margin-top: 36px;
+      max-width: 340px;
+      font-size: 13px;
+      color: var(--c3);
+      letter-spacing: 0.04em;
+      line-height: 1.8;
+      position: relative;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      right: 60px;
+      bottom: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      color: var(--c3);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, var(--c3), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.1); }
+    }
+
+    /* ABOUT */
+    #about {
+      padding: 140px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .about-label {
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--navy2);
+      margin-bottom: 32px;
+    }
+
+    .about-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--c5);
+    }
+
+    .about-heading em {
+      font-style: italic;
+      color: var(--c4);
+    }
+
+    .about-text {
+      padding-top: 12px;
+      color: var(--c4);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .about-text p + p { margin-top: 20px; }
+
+    .about-details {
+      margin-top: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .detail-row {
+      display: flex;
+      gap: 20px;
+      font-size: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--c2);
+    }
+
+    .detail-label {
+      color: var(--c3);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      min-width: 100px;
+    }
+
+    .detail-value { color: var(--c4); }
+
+    /* WORKS */
+    #works {
+      padding: 100px 60px 140px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 60px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--c2);
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--navy2);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      font-weight: 300;
+      color: var(--c5);
+    }
+
+    .section-count {
+      font-size: 11px;
+      color: var(--c3);
+      letter-spacing: 0.1em;
+    }
+
+    /* Gallery grid */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .gallery-item {
+      background: var(--c1);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      aspect-ratio: 4 / 5;
+    }
+
+    .gallery-inner {
+      position: absolute;
+      inset: 0;
+      background: var(--c2);
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-item img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+      transition: opacity 0.4s, transform 0.6s ease;
+      display: block;
+    }
+
+    /* Placeholder textures for items without images */
+    .gallery-item:nth-child(2) .gallery-inner {
+      background: linear-gradient(135deg, var(--c1) 0%, var(--c2) 100%);
+    }
+    .gallery-item:nth-child(3) .gallery-inner {
+      background: linear-gradient(200deg, var(--navy1) 0%, var(--c1) 100%);
+    }
+    .gallery-item:nth-child(4) .gallery-inner {
+      background: var(--c2);
+    }
+    .gallery-item:nth-child(5) .gallery-inner {
+      background: linear-gradient(160deg, var(--c1) 0%, var(--navy1) 100%);
+    }
+    .gallery-item:nth-child(6) .gallery-inner {
+      background: linear-gradient(45deg, var(--c2) 0%, var(--c1) 100%);
+    }
+    .gallery-item:nth-child(7) .gallery-inner {
+      background: linear-gradient(180deg, var(--navy1) 0%, var(--c1) 100%);
+    }
+
+    .gallery-item:hover img { opacity: 1; transform: scale(1.04); }
+    .gallery-item:hover .gallery-inner { transform: scale(1.04); }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(6,20,27,0.85) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+    }
+
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    .gallery-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--c5);
+      font-style: italic;
+    }
+
+    .gallery-meta {
+      font-size: 11px;
+      color: var(--c5);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* Noise texture overlay on gallery items */
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0.6;
+      mix-blend-mode: overlay;
+    }
+
+    /* CONTACT / FOOTER */
+    #contact {
+      padding: 120px 60px;
+      border-top: 1px solid var(--c2);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .contact-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(42px, 6vw, 80px);
+      font-weight: 300;
+      line-height: 1;
+      color: var(--c5);
+    }
+
+    .contact-heading em {
+      font-style: italic;
+      color: var(--c4);
+    }
+
+    .contact-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .contact-link {
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--c4);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .contact-link:hover { color: var(--c5); }
+
+    footer {
+      padding: 32px 60px;
+      border-top: 1px solid var(--c1);
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--c3);
+      letter-spacing: 0.1em;
+    }
+
+    /* LIGHTBOX */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(6,20,27,0.95);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s;
+    }
+
+    .lightbox.active { opacity: 1; pointer-events: all; }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 85vh;
+      object-fit: contain;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 32px; right: 40px;
+      color: var(--c4);
+      font-size: 24px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+    }
+
+    /* REVEAL ANIMATION */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; }
+      .scroll-line { animation: none; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 24px 24px; }
+      .nav-links { display: none; }
+      #hero { padding: 0 24px 60px; }
+      #about { grid-template-columns: 1fr; padding: 80px 24px; gap: 48px; }
+      #works { padding: 60px 24px 80px; }
+      .gallery { grid-template-columns: 1fr 1fr; gap: 12px; }
+      #contact { flex-direction: column; gap: 40px; padding: 80px 24px; }
+      .contact-right { align-items: flex-start; }
+      footer { padding: 24px; flex-direction: column; gap: 8px; }
+      .hero-scroll { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#hero" class="nav-logo">B. Omurca</a>
+    <ul class="nav-links">
+      <li><a href="#about">Hakkında</a></li>
+      <li><a href="#works">Eserler</a></li>
+      <li><a href="#contact">İletişim</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-lines"></div>
+
+    <p class="hero-eyebrow reveal">Görsel Sanatçı &nbsp;/&nbsp; Bodrum, TR</p>
+    <h1 class="hero-title reveal">
+      Büşra<br>
+      <em>Omurca</em>
+    </h1>
+    <p class="hero-sub reveal">
+      Karışık teknik çalışmalar. Katman, doku ve fotoğrafik imge üzerine
+      bir araştırma.
+    </p>
+
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Keşfet</span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div>
+      <p class="about-label reveal">Sanatçı Hakkında</p>
+      <h2 class="about-heading reveal">
+        Katmanların<br>
+        <em>altında</em><br>
+        ne var?
+      </h2>
+    </div>
+    <div>
+      <div class="about-text reveal">
+        <p>
+          Büşra Omurca'nın pratiği, yüzey ve derinlik arasındaki gerilim üzerine kurulu.
+          Yağlı boya, akrilik ve fotoğrafik transferi bir arada kullanan çalışmalar;
+          zamanın izini madde üzerinde araştırır.
+        </p>
+        <p>
+          Her tuval bir palimpsest: üst üste gelen kararlar, silinip yeniden
+          yazılan imgeler. Boyanın dokusu kadar sessizliği de anlatının parçasıdır.
+        </p>
+      </div>
+      <div class="about-details reveal">
+        <div class="detail-row">
+          <span class="detail-label">Eğitim</span>
+          <span class="detail-value">Muğla Sıtkı Koçman Üni. Güzel Sanatlar</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Teknik</span>
+          <span class="detail-value">Karışık Teknik / Yağlı Boya / Akrilik</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Konum</span>
+          <span class="detail-value">Bodrum, Türkiye</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Yıl</span>
+          <span class="detail-value">2026</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section id="works">
+    <div class="section-header reveal">
+      <div>
+        <p class="section-label">Seçkiler</p>
+        <h2 class="section-title">Eserler</h2>
+      </div>
+      <span class="section-count">24 eser &nbsp;·&nbsp; 2024 / 2026</span>
+    </div>
+
+    <div class="gallery">
+      <div class="gallery-item reveal">
+        <div class="gallery-inner"></div>
+        <img src="images/aralanan-sessizlik.jpg" alt="Aralanan Sessizlik" onerror="this.style.display='none'">
+        <div class="gallery-overlay">
+          <p class="gallery-title">Aralanan Sessizlik</p>
+          <p class="gallery-meta">Tuval üzerine yağlı boya, karışık teknik &nbsp;·&nbsp; 100x100 cm &nbsp;·&nbsp; 2025</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal">
+        <div class="gallery-inner"></div>
+        <img src="images/bilincalti-kesitleri.jpg" alt="Bilinçaltı Kesitleri" onerror="this.style.display='none'">
+        <div class="gallery-overlay">
+          <p class="gallery-title">Bilinçaltı Kesitleri</p>
+          <p class="gallery-meta">Tuval üzerine yağlı boya, karışık teknik &nbsp;·&nbsp; 100x100 cm &nbsp;·&nbsp; 2025</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal">
+        <div class="gallery-inner"></div>
+        <img src="images/bodrum-peyzaj.jpg" alt="Bodrum Peyzaj" onerror="this.style.display='none'">
+        <div class="gallery-overlay">
+          <p class="gallery-title">Bodrum Peyzaj</p>
+          <p class="gallery-meta">Tuval üzerine yağlı boya &nbsp;·&nbsp; 50x70 cm &nbsp;·&nbsp; 2025</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal">
+        <div class="gallery-inner"></div>
+        <img src="images/burdaydim.jpg" alt="Burdaydım" onerror="this.style.display='none'">
+        <div class="gallery-overlay">
+          <p class="gallery-title">Burdaydım</p>
+          <p class="gallery-meta">Enstalasyon &nbsp;·&nbsp; 44x60 cm &nbsp;·&nbsp; 2026</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal">
+        <div class="gallery-inner"></div>
+        <img src="images/donusum.jpg" alt="Dönüşüm" onerror="this.style.display='none'">
+        <div class="gallery-overlay">
+          <p class="gallery-title">Dönüşüm</p>
+          <p class="gallery-meta">Tuval üzerine yağlı boya, karışık teknik &nbsp;·&nbsp; 100x100 cm &nbsp;·&nbsp; 2025</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal">
+        <div class="gallery-inner"></div>
+        <img src="images/kalinti.jpg" alt="Kalıntı" onerror="this.style.display='none'">
+        <div class="gallery-overlay">
+          <p class="gallery-title">Kalıntı</p>
+          <p class="gallery-meta">Tuval üzerine yağlı boya, karışık teknik &nbsp;·&nbsp; 100x100 cm &nbsp;·&nbsp; 2026</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal">
+        <div class="gallery-inner"></div>
+        <img src="images/kesisim.jpg" alt="Kesişim" onerror="this.style.display='none'">
+        <div class="gallery-overlay">
+          <p class="gallery-title">Kesişim</p>
+          <p class="gallery-meta">Enstalasyon &nbsp;·&nbsp; 2026</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal">
+        <div class="gallery-inner"></div>
+        <img src="images/kırık.jpg" alt="Kırık" onerror="this.style.display='none'">
+        <div class="gallery-overlay">
+          <p class="gallery-title">Kırık</p>
+          <p class="gallery-meta">Metal gravür baskı &nbsp;·&nbsp; 16x18,5 cm &nbsp;·&nbsp; 2026</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal">
+        <div class="gallery-inner"></div>
+        <img src="images/kirmizi-sessizlik.jpg" alt="Kırmızı Sessizlik" onerror="this.style.display='none'">
+        <div class="gallery-overlay">
+          <p class="gallery-title">Kırmızı Sessizlik</p>
+          <p class="gallery-meta">Tuval üzerine yağlı boya &nbsp;·&nbsp; 130x174 cm &nbsp;·&nbsp; 2024</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal">
+        <div class="gallery-inner"></div>
+        <img src="images/otoportre.jpg" alt="Otoportre" onerror="this.style.display='none'">
+        <div class="gallery-overlay">
+          <p class="gallery-title">Otoportre</p>
+          <p class="gallery-meta">Tuval üzerine yağlı boya &nbsp;·&nbsp; 70x70 cm &nbsp;·&nbsp; 2025</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal">
+        <div class="gallery-inner"></div>
+        <img src="images/parcalanmıs-butun.jpg" alt="Parçalanmış Bütün" onerror="this.style.display='none'">
+        <div class="gallery-overlay">
+          <p class="gallery-title">Parçalanmış Bütün</p>
+          <p class="gallery-meta">Tuval üzerine yağlı boya, karışık teknik &nbsp;·&nbsp; 100x100 cm &nbsp;·&nbsp; 2025</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal">
+        <div class="gallery-inner"></div>
+        <img src="images/portre-soyutlama.jpg" alt="Portre Soyutlama" onerror="this.style.display='none'">
+        <div class="gallery-overlay">
+          <p class="gallery-title">Portre Soyutlama</p>
+          <p class="gallery-meta">Tuval üzerine yağlı boya &nbsp;·&nbsp; 70x70 cm &nbsp;·&nbsp; 2025</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal">
+        <div class="gallery-inner"></div>
+        <img src="images/roproduksiyon.jpg" alt="Röprodüksiyon" onerror="this.style.display='none'">
+        <div class="gallery-overlay">
+          <p class="gallery-title">Röprodüksiyon</p>
+          <p class="gallery-meta">Metal gravür baskı &nbsp;·&nbsp; 21x29 cm &nbsp;·&nbsp; 2025</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal">
+        <div class="gallery-inner"></div>
+        <img src="images/salinim.jpg" alt="Salınım" onerror="this.style.display='none'">
+        <div class="gallery-overlay">
+          <p class="gallery-title">Salınım</p>
+          <p class="gallery-meta">Metal gravür baskı &nbsp;·&nbsp; 14,5x18,5 cm &nbsp;·&nbsp; 2026</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal">
+        <div class="gallery-inner"></div>
+        <img src="images/son-kapi.jpg" alt="Son Kapı" onerror="this.style.display='none'">
+        <div class="gallery-overlay">
+          <p class="gallery-title">Son Kapı</p>
+          <p class="gallery-meta">Metal gravür baskı &nbsp;·&nbsp; 29x42 cm &nbsp;·&nbsp; 2026</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal">
+        <div class="gallery-inner"></div>
+        <img src="images/takimli-kadin-bugünde.jpg" alt="Takımlı Kadın Bugünde" onerror="this.style.display='none'">
+        <div class="gallery-overlay">
+          <p class="gallery-title">Takımlı Kadın Bugünde</p>
+          <p class="gallery-meta">Tuval üzerine yağlı boya &nbsp;·&nbsp; 110x100 cm &nbsp;·&nbsp; 2024</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal">
+        <div class="gallery-inner"></div>
+        <img src="images/yanal-isik.jpg" alt="Yanal Işık" onerror="this.style.display='none'">
+        <div class="gallery-overlay">
+          <p class="gallery-title">Yanal Işık</p>
+          <p class="gallery-meta">Tuval üzerine yağlı boya &nbsp;·&nbsp; 110x110 cm &nbsp;·&nbsp; 2024</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal">
+        <div class="gallery-inner"></div>
+        <img src="images/yüzeyin-altindaki.jpg" alt="Yüzeyin Altındaki" onerror="this.style.display='none'">
+        <div class="gallery-overlay">
+          <p class="gallery-title">Yüzeyin Altındaki</p>
+          <p class="gallery-meta">Tuval üzerine yağlı boya, karışık teknik &nbsp;·&nbsp; 100x100 cm &nbsp;·&nbsp; 2026</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal">
+        <div class="gallery-inner"></div>
+        <img src="images/zaman-kayitlari.jpg" alt="Zaman Kayıtları" onerror="this.style.display='none'">
+        <div class="gallery-overlay">
+          <p class="gallery-title">Zaman Kayıtları</p>
+          <p class="gallery-meta">Tuval üzerine yağlı boya, karışık teknik &nbsp;·&nbsp; 100x100 cm &nbsp;·&nbsp; 2026</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal">
+        <div class="gallery-inner"></div>
+        <img src="images/zeminsiz.jpg" alt="Zeminsiz" onerror="this.style.display='none'">
+        <div class="gallery-overlay">
+          <p class="gallery-title">Zeminsiz</p>
+          <p class="gallery-meta">Metal gravür baskı &nbsp;·&nbsp; 29x42 cm &nbsp;·&nbsp; 2025</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal">
+        <div class="gallery-inner"></div>
+        <img src="images/zamanin-esiginde.jpg" alt="Zamanın Eşiğinde" onerror="this.style.display='none'">
+        <div class="gallery-overlay">
+          <p class="gallery-title">Zamanın Eşiğinde</p>
+          <p class="gallery-meta">Metal gravür baskı &nbsp;·&nbsp; 29x42 cm &nbsp;·&nbsp; 2026</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal">
+        <div class="gallery-inner"></div>
+        <img src="images/son-kapi.jpg" alt="Son Kapı" onerror="this.style.display='none'">
+        <div class="gallery-overlay">
+          <p class="gallery-title">Son Kapı</p>
+          <p class="gallery-meta">Metal gravür baskı &nbsp;·&nbsp; 29x42 cm &nbsp;·&nbsp; 2026</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal">
+        <div class="gallery-inner"></div>
+        <img src="images/butterfly.jpg" alt="Butterfly" onerror="this.style.display='none'">
+        <div class="gallery-overlay">
+          <p class="gallery-title">Butterfly</p>
+          <p class="gallery-meta">Serigrafi baskı &nbsp;·&nbsp; 21x29 cm &nbsp;·&nbsp; 2026</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal">
+        <div class="gallery-inner"></div>
+        <img src="images/mutlak-bosluk.jpg" alt="Mutlak Boşluk" onerror="this.style.display='none'">
+        <div class="gallery-overlay">
+          <p class="gallery-title">Mutlak Boşluk</p>
+          <p class="gallery-meta">Enstalasyon &nbsp;·&nbsp; 2026</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="contact-heading reveal">
+      İletişime<br>
+      <em>geç.</em>
+    </h2>
+    <div class="contact-right reveal">
+      <a href="mailto:busra@omurca.com" class="contact-link">busra@omurca.com</a>
+      <a href="https://instagram.com" target="_blank" class="contact-link">Instagram</a>
+      <a href="#" class="contact-link">CV İndir</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Büşra Omurca</span>
+    <span>Tüm hakları saklıdır.</span>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <script>
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Gallery lightbox
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const img = item.querySelector('img');
+        if (img && img.style.display !== 'none') {
+          document.getElementById('lightbox-img').src = img.src;
+          document.getElementById('lightbox').classList.add('active');
+        }
+      });
+    });
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+
+    document.getElementById('lightbox').addEventListener('click', function(e) {
+      if (e.target === this) closeLightbox();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+
+</body>
+</html>
