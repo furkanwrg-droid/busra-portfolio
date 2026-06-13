@@ -420,8 +420,10 @@
       background: rgba(6,20,27,0.95);
       z-index: 200;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 24px;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.4s;
@@ -431,8 +433,29 @@
 
     .lightbox img {
       max-width: 90vw;
-      max-height: 85vh;
+      max-height: 78vh;
       object-fit: contain;
+    }
+
+    .lightbox-caption {
+      text-align: center;
+    }
+
+    .lightbox-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--c5);
+      margin: 0;
+    }
+
+    .lightbox-meta {
+      font-size: 10px;
+      color: var(--c4);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin: 6px 0 0;
     }
 
     .lightbox-close {
@@ -801,6 +824,10 @@
   <div class="lightbox" id="lightbox">
     <button class="lightbox-close" onclick="closeLightbox()">✕</button>
     <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-caption">
+      <p class="lightbox-title" id="lightbox-title"></p>
+      <p class="lightbox-meta" id="lightbox-meta"></p>
+    </div>
   </div>
 
   <script>
@@ -821,6 +848,8 @@
         const img = item.querySelector('img');
         if (img && img.style.display !== 'none') {
           document.getElementById('lightbox-img').src = img.src;
+          document.getElementById('lightbox-title').textContent = item.querySelector('.gallery-title')?.textContent || '';
+          document.getElementById('lightbox-meta').textContent = item.querySelector('.gallery-meta')?.textContent || '';
           document.getElementById('lightbox').classList.add('active');
         }
       });
